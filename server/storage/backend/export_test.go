@@ -14,7 +14,11 @@
 
 package backend
 
-import bolt "go.etcd.io/bbolt"
+import (
+	"github.com/prometheus/client_golang/prometheus/testutil"
+
+	bolt "go.etcd.io/bbolt"
+)
 
 func DbFromBackendForTest(b Backend) *bolt.DB {
 	return b.(*backend).db
@@ -22,6 +26,11 @@ func DbFromBackendForTest(b Backend) *bolt.DB {
 
 func DefragLimitForTest() int {
 	return defragLimit
+}
+
+// IsDefragActiveForTest reports whether a Defrag() call is currently in progress.
+func IsDefragActiveForTest() bool {
+	return testutil.ToFloat64(isDefragActive) == 1
 }
 
 func CommitsForTest(b Backend) int64 {
