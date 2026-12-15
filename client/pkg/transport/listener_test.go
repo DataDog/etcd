@@ -521,6 +521,12 @@ func TestTLSInfoAllowedURIPatterns(t *testing.T) {
 			clientURI:          "spiffe://example.org/ns/other-a/sa/controller",
 			wantMatch:          false,
 		},
+		{
+			name:               "wildcard does not cross a path segment",
+			allowedURIPatterns: []string{"spiffe://example.org/ns/team-*/sa/controller"},
+			clientURI:          "spiffe://example.org/ns/team-a/b/sa/controller",
+			wantMatch:          false,
+		},
 	}
 
 	for _, tt := range tests {
