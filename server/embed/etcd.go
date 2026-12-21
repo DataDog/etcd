@@ -45,6 +45,7 @@ import (
 	"go.etcd.io/etcd/server/v3/etcdserver/api/v2v3"
 	"go.etcd.io/etcd/server/v3/etcdserver/api/v3client"
 	"go.etcd.io/etcd/server/v3/etcdserver/api/v3rpc"
+	"go.etcd.io/etcd/server/v3/etcdserver/authconfig"
 	"go.etcd.io/etcd/server/v3/verify"
 
 	grpc_prometheus "github.com/grpc-ecosystem/go-grpc-prometheus"
@@ -278,6 +279,9 @@ func StartEtcd(inCfg *Config) (e *Etcd, err error) {
 		}
 	}
 	e.Server.Start()
+	if cfg.ExperimentalAuthConfigFile != "" {
+		authconfig.Start(e.Server, cfg.ExperimentalAuthConfigFile, cfg.ExperimentalAuthConfigReconcileInterval)
+	}
 
 	if err = e.servePeers(); err != nil {
 		return e, err
