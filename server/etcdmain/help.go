@@ -283,6 +283,10 @@ Experimental feature:
     Duration of time between two downgrade status checks.
   --experimental-memory-mlock
     Enable to enforce etcd pages (in particular bbolt) to stay in RAM.
+  --experimental-auth-config-file ''
+    Path to a declarative auth config file. The leader reconciles users, roles and the auth flag to it. Empty disables it.
+  --experimental-auth-config-reconcile-interval '5m'
+    Period of the full auth config reconcile pass.
   --experimental-warning-apply-duration '100ms'
 	Warning is generated if requests take more than this duration.
   --experimental-txn-mode-write-with-shared-buffer 'true'

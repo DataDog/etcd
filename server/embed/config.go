@@ -38,6 +38,7 @@ import (
 	"go.etcd.io/etcd/server/v3/config"
 	"go.etcd.io/etcd/server/v3/etcdserver"
 	"go.etcd.io/etcd/server/v3/etcdserver/api/v3compactor"
+	"go.etcd.io/etcd/server/v3/etcdserver/authconfig"
 
 	bolt "go.etcd.io/bbolt"
 	"go.uber.org/multierr"
@@ -413,6 +414,14 @@ type Config struct {
 	// be refined to mlock in-use area of bbolt only.
 	ExperimentalMemoryMlock bool `json:"experimental-memory-mlock"`
 
+	// ExperimentalAuthConfigFile is the path of a declarative auth config
+	// file that the leader reconciles users, roles and the auth flag to.
+	// Empty disables the feature.
+	ExperimentalAuthConfigFile string `json:"experimental-auth-config-file"`
+	// ExperimentalAuthConfigReconcileInterval is the period of the full
+	// reconcile pass, on top of the passes on leader change and file change.
+	ExperimentalAuthConfigReconcileInterval time.Duration `json:"experimental-auth-config-reconcile-interval"`
+
 	// ExperimentalTxnModeWriteWithSharedBuffer enables write transaction to use a shared buffer in its readonly check operations.
 	ExperimentalTxnModeWriteWithSharedBuffer bool `json:"experimental-txn-mode-write-with-shared-buffer"`
 
@@ -523,6 +532,8 @@ func NewConfig() *Config {
 		ExperimentalMemoryMlock:                  false,
 		ExperimentalTxnModeWriteWithSharedBuffer: true,
 		ExperimentalStopGRPCServiceOnDefrag:      false,
+
+		ExperimentalAuthConfigReconcileInterval: authconfig.DefaultReconcileInterval,
 
 		ExperimentalCompactHashCheckEnabled: false,
 		ExperimentalCompactHashCheckTime:    time.Minute,
